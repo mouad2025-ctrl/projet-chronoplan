@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planification des examens</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <div id="page0">
+        <nav id="navbar">
+          <div class="nav-logo">⬡ ChronoPlan</div>
+          <div class="nav-links">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('about')">About Us</a>
+            <a href="#" onclick="showSection('contact')">Contact Us</a>
+          </div>
+          <button class="btn-get-started" onclick="startApp()">Get Started →</button>
+        </nav>
+
+        <div id="home" class="landing-section">
+          <span class="badge">✦ Exam Schedule Generator</span>
+          <h1>Automate your exam<br><span>planning with precision.</span></h1>
+          <p class="hero-sub">ChronoPlan generates conflict-free exam schedules automatically — saving time, reducing errors, and simplifying academic management.</p>
+          <div class="hero-actions">
+            <button class="btn-get-started" onclick="startApp()">Get Started →</button>
+            <a href="#" onclick="showSection('about')" class="btn-ghost">Learn More</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat"><span>100%</span><p>Conflict-free</p></div>
+            <div class="stat"><span>Auto</span><p>Scheduling</p></div>
+            <div class="stat"><span>Fast</span><p>Generation</p></div>
+          </div>
+        </div>
+
+        <div id="about" class="landing-section" style="display:none;">
+          <span class="badge">✦ About Us</span>
+          <h2>Who we are</h2>
+          <p class="section-desc">Nous sommes <strong>Mouad Elkarari</strong> et <strong>Saad Eddine Hossainy</strong>, deux étudiants en troisième année de Génie Informatique à l'École Nationale des Sciences Appliquées (ENSA) de Safi. Passionnés par les nouvelles technologies, le développement logiciel et l'innovation numérique, nous travaillons sur des projets visant à apporter des solutions intelligentes et efficaces aux problématiques académiques et organisationnelles. À travers ce site, nous présentons notre projet de génération automatique des emplois du temps d'examens, conçu pour optimiser la planification, réduire les conflits d'horaires et faciliter la gestion académique de manière moderne et performante.</p>
+          <div class="team-cards">
+            <div class="team-card">
+              <div class="avatar">ME</div>
+              <h4>Mouad Elkarari</h4>
+              <p>Génie Informatique — ENSA Safi</p>
+            </div>
+            <div class="team-card">
+              <div class="avatar">SH</div>
+              <h4>Saad Eddine Hossainy</h4>
+              <p>Génie Informatique — ENSA Safi</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact" class="landing-section" style="display:none;">
+          <span class="badge">✦ Contact Us</span>
+          <h2>Get in touch</h2>
+          <p class="section-desc">Have questions about ChronoPlan? Reach out to us directly via our academic emails.</p>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-icon">✉</div>
+              <h4>Saad Eddine Hossainy</h4>
+              <a href="mailto:s.hossainy0089@uca.ac.ma">s.hossainy0089@uca.ac.ma</a>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">✉</div>
+              <h4>Mouad Elkarari</h4>
+              <a href="mailto:m.elkarari1880@uca.ac.ma">m.elkarari1880@uca.ac.ma</a>
+            </div>
+          </div>
+          <div class="school-badge">
+            <span>🎓</span>
+            <p>École Nationale des Sciences Appliquées — ENSA Safi</p>
+          </div>
+        </div>
+    </div>
+
+    <div id="page1" style="display:none;">
+        <h2>Saisie des examens</h2>
+        <input type="text" placeholder="Matière" id="exam"><br><br>
+        <input type="text" placeholder="Professeur" id="prof"><br><br>
+        <input type="number" placeholder="Nombre d'étudiants" id="students"><br><br>
+        <button onclick="add()">Add</button>
+        <button onclick="goToPage2()">Next</button>
+        <ul id="list"></ul>
+    </div>
+
+    <div id="page2" style="display:none;">
+        <h2>Résumé des examens</h2>
+        <ul id="resume"></ul>
+        <button onclick="backToPage1()">Back</button>
+        <button onclick="confirmExams()">Confirm</button>
+        <button onclick="goToPage3()">Next</button>
+    </div>
+
+
+    <div id="page3" style="display:none;">
+        <h2>Paramètres de planification</h2>
+
+        <section>
+            <h3>Jours</h3>
+            <select id="dayinp">
+                <option value="Lundi">Lundi</option>
+                <option value="Mardi">Mardi</option>
+                <option value="Mercredi">Mercredi</option>
+                <option value="Jeudi">Jeudi</option>
+                <option value="Vendredi">Vendredi</option>
+                <option value="Samedi">Samedi</option>
+            </select>
+            <button onclick="addDay()">Add</button>
+            <ul id="dayList"></ul>
+        </section>
+
+        <section>
+            <h3>Créneaux horaires</h3>
+            <input type="text" id="slot" placeholder="XX:XX-XX:XX"><br><br>
+            <button onclick="addSlot()">Add</button>
+            <ul id="slotList"></ul>
+        </section>
+
+        <section>
+            <h3>Salles</h3>
+            <input type="text" placeholder="Nom de salle" id="name"><br><br>
+            <input type="number" placeholder="Capacité" id="cap"><br><br>
+            <button onclick="addRooms()">Add</button>
+            <ul id="roomList"></ul>
+        </section>
+
+        <section>
+            <h3>Professeurs surveillants</h3>
+            <input type="text" placeholder="Nom du surveillant" id="surveillantInp"><br><br>
+            <button onclick="addSurveillant()">Add</button>
+            <ul id="surveillantList"></ul>
+        </section>
+
+        <button onclick="backToPage2()">Back</button>
+        <button onclick="goToPage4()">Next</button>
+    </div>
+
+    <div id="page4" style="display:none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Résultat</h2>
+            <div>
+                <button id="btnDownloadPdf" onclick="downloadPDF()">⬇ Télécharger PDF</button>
+                <div id="pdfStatus" style="font-size: 0.9em; margin-top: 5px; text-align: right;"></div>
+            </div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Matière</th>
+                    <th>Prof</th>
+                    <th>Jour</th>
+                    <th>Créneau</th>
+                    <th>Salle</th>
+                    <th>Étudiants</th>
+                    <th>Surveillant</th>
+                </tr>
+            </thead>
+            <tbody id="resultTable"></tbody>
+        </table>
+        <button onclick="backToPage3()">Back</button>
+    </div>
+
+    <script src="projet.js?v=3"></script>
+</body>
+</html>
